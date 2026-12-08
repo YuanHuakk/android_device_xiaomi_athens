@@ -1,0 +1,31 @@
+type hal_visdisplaysrv_default, domain;
+type hal_visdisplaysrv_default_exec, exec_type, file_type, vendor_file_type;
+type hal_visdisplaysrv_service, hal_service_type, protected_service, service_manager_type;
+type nvt_device, dev_type;
+
+init_daemon_domain(hal_visdisplaysrv_default)
+binder_use(hal_visdisplaysrv_default)
+add_service(hal_visdisplaysrv_default, hal_visdisplaysrv_service)
+
+# Only the Novatek HAL opens the 0600 SPI node.
+allow hal_visdisplaysrv_default nvt_device:chr_file { getattr ioctl open read write };
+
+# DisplayFeature hosts FrameMaster and FrameCaptureManager.
+allow vendor_hal_displayfeature_xiaomi_default hal_visdisplaysrv_service:service_manager find;
+allow hal_visdisplaysrv_default { vendor_hal_framemaster_xiaomi_service vendor_hal_framecapturemanager_xiaomi_service }:service_manager find;
+binder_call(vendor_hal_displayfeature_xiaomi_default, hal_visdisplaysrv_default)
+binder_call(hal_visdisplaysrv_default, vendor_hal_displayfeature_xiaomi_default)
+
+# The composer HAL is the other stock vendor-side Binder peer.
+allow hal_graphics_composer_default hal_visdisplaysrv_service:service_manager find;
+binder_call(hal_graphics_composer_default, hal_visdisplaysrv_default)
+binder_call(hal_visdisplaysrv_default, hal_graphics_composer_default)
+
+# SurfaceFlinger reads Novatek's current MEMC ratio for Scene latency dumps.
+allow surfaceflinger hal_visdisplaysrv_service:service_manager find;
+binder_call(surfaceflinger, hal_visdisplaysrv_default)
+
+# FrameCapture callbacks pass buffers to GraphicBufferMapper.
+hal_client_domain(hal_visdisplaysrv_default, hal_graphics_allocator)
+allow hal_visdisplaysrv_default hal_graphics_mapper_hwservice:hwservice_manager find;
+allow hal_visdisplaysrv_default hal_graphics_allocator_default_tmpfs:file rw_file_perms;

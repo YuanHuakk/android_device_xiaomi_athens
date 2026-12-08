@@ -1,0 +1,5 @@
+# The stock DisplayFeature HAL hosts FrameCaptureManager in its own process.
+type vendor_hal_framecapturemanager_xiaomi_service, hal_service_type, protected_service, service_manager_type;
+
+add_service(vendor_hal_displayfeature_xiaomi_server, vendor_hal_framecapturemanager_xiaomi_service)
+allow vendor_hal_displayfeature_xiaomi_client vendor_hal_framecapturemanager_xiaomi_service:service_manager find;

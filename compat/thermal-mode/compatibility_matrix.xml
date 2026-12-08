@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<compatibility-matrix version="1.0" type="framework">
+    <hal format="aidl" optional="true">
+        <name>vendor.infinityx.athens.thermal</name>
+        <version>1-2</version>
+        <interface>
+            <name>IAthensGameThermal</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+</compatibility-matrix>

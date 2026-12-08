@@ -1,1 +1,5 @@
 hal_client_domain(platform_app, vendor_hal_unsignedhexlp)
+
+# Future platform-target apps, including MiuiCamera, load Qigsaw feature libs
+# from their private data directory.
+allow platform_app app_data_file:file execute;

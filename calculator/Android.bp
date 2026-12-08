@@ -1,0 +1,14 @@
+// SPDX-License-Identifier: Apache-2.0
+
+android_app_import {
+    name: "MIUICalculator",
+    apk: "//vendor/xiaomi/athens:athens_miui_calculator_apk",
+    optional_uses_libs: ["androidx.window.extensions", "androidx.window.sidecar"],
+    overrides: ["CalculatorGooglePrebuilt_85006267", "ExactCalculator"],
+    product_specific: true,
+    presigned: true,
+    preprocessed: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}

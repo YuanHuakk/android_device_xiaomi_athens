@@ -1,0 +1,8 @@
+# Shared system image identity. Recovery and init both resolve the retail model from ODM.
+ro.product.property_source_order=odm,vendor,product,system_ext,system
+ro.system.build.version.incremental=17OS4.0.261026.214419762.QCPECN.S
+ro.build.description=missi-user 17 CP2A.260605.016 17OS4.0.261026.214419762.QCPECN.S release-keys
+ro.build.display.id=CP2A.260605.016
+ro.build.flavor=missi-user
+ro.build.host=pangu-build-component-system-1353089-jbx3c-5h6p8-gnzsc
+ro.build.user=builder

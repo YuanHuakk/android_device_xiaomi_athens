@@ -1,0 +1,7 @@
+system_internal_prop(athens_release_info_prop)
+get_prop({ system_app platform_app_all updater_app }, athens_release_info_prop)
+
+system_internal_prop(athens_thermal_config_prop)
+get_prop(system_server, athens_thermal_config_prop)
+
+neverallow untrusted_app_all { athens_release_info_prop athens_thermal_config_prop }:file { open read map };

@@ -1,0 +1,16 @@
+# SurfaceFlinger presents once per vsync while the Athens display enhancement pipeline is active,
+# matching the stock MIUI presentation cadence. The framework controller publishes the state.
+type athens_memc_pacing_prop, property_type, system_property_type;
+set_prop(system_server, athens_memc_pacing_prop)
+get_prop(surfaceflinger, athens_memc_pacing_prop)
+
+# Bind Scene recording to the game session confirmed by the framework.
+system_internal_prop(athens_scene_fps_session_prop)
+set_prop(system_server, athens_scene_fps_session_prop)
+get_prop(surfaceflinger, athens_scene_fps_session_prop)
+
+# Read the caller's process status when Scene runs under the platform su domain.
+userdebug_or_eng(`
+    allow surfaceflinger su:dir search;
+    allow surfaceflinger su:file { getattr open read };
+')

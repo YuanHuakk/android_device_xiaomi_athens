@@ -1,0 +1,6 @@
+# 406 kernel module provenance.
+ro.product.system_dlkm.marketname=REDMI K100 Pro
+ro.product.system_dlkm.cert=M511CD
+ro.system_dlkm.build.fingerprint=Redmi/athens/athens:16/BQ2A.260225.001-BP2A.250705.008/OS4.0.6.0.XPICN:user/release-keys
+ro.system_dlkm.build.id=BQ2A.260225.001-BP2A.250705.008
+ro.system_dlkm.build.version.incremental=OS4.0.6.0.XPICN

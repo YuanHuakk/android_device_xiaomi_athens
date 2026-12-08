@@ -1,0 +1,25 @@
+type athens_thermal_scene, domain;
+type athens_thermal_scene_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(athens_thermal_scene)
+
+type vendor_athens_sconfig, fs_type, sysfs_type;
+allow athens_thermal_scene vendor_athens_sconfig:file { getattr open read write };
+
+# Restore the two AOSP writers to their existing targets other than sconfig.
+allow ueventd { sysfs_type -vendor_athens_sconfig }:file w_file_perms;
+allow vendor_init { sysfs_type -sysfs_usermodehelper -vendor_athens_sconfig }:file w_file_perms;
+
+neverallow { domain -athens_thermal_scene } vendor_athens_sconfig:file { write append };
+
+vendor_internal_prop(vendor_athens_thermal_scene_state_prop)
+set_prop(athens_thermal_scene, vendor_athens_thermal_scene_state_prop)
+neverallow { domain -init not_compatible_property(`-vendor_init') -athens_thermal_scene } vendor_athens_thermal_scene_state_prop:property_service set;
+
+type athens_thermal_scene_service, hal_service_type, service_manager_type;
+binder_use(athens_thermal_scene)
+allow athens_thermal_scene athens_thermal_scene_service:service_manager { add find };
+allow system_server athens_thermal_scene_service:service_manager find;
+allow system_server athens_thermal_scene:binder { call transfer };
+allow athens_thermal_scene system_server:binder transfer;
+neverallow { domain -athens_thermal_scene } athens_thermal_scene_service:service_manager add;
+neverallow { domain -system_server -servicemanager -athens_thermal_scene } athens_thermal_scene:binder call;

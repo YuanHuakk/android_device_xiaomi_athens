@@ -864,6 +864,14 @@ odm/lib64/camera/plugins/com.xiaomi.plugin.watermark.so
 odm/lib64/camera/plugins/com.xiaomi.plugin.yuv2Heic.so
 odm/lib64/camera/plugins/com.xiaomi.plugin.yuvresize.so
 
+# Camera watermark V2
+odm/etc/camera/xiaomi/watermark/MiSansVF.ttf
+odm/etc/camera/xiaomi/watermark/oxanium_bold.ttf
+odm/etc/camera/xiaomi/watermark/oxanium_medium.ttf
+odm/etc/camera/xiaomi/watermark/oxanium_regular.ttf
+odm/lib64/camera/plugins/com.xiaomi.plugin.watermarkV2.so
+odm/lib64/libpendant_wrapper.so
+
 # Camera algorithms missing at bring-up (the video and 200MP graphs need them)
 odm/lib64/camera/dynamicplugins/com.xiaomi.plugin.depurple.so
 odm/lib64/camera/plugins/com.xiaomi.plugin.deflicker2.so
@@ -1360,6 +1368,23 @@ odm/etc/display/B_Com_Gary_Gain.csv
 odm/etc/display/G_Com_Gary_Gain.csv
 odm/etc/display/R_Com_Gary_Gain.csv
 
+# Game display
+odm/bin/hw/vendor.novatek.hardware.visdisplaysrv-service
+odm/etc/vintf/manifest/vendor.novatek.hardware.visdisplaysrv.xml
+odm/etc/display/ui_service_cloud_config.xml
+odm/etc/dqe/ASICScene.xml
+odm/etc/vintf/manifest/vendor.xiaomi.hardware.framecapturemanager_aidl-service.xml
+odm/etc/vintf/manifest/vendor.xiaomi.hardware.framemaster_aidl-service.xml
+
+# Local Joyose display profile extraction inputs
+odm/etc/default_cloud.json;EXTRACT_ONLY
+product/pangu/system/app/Joyose/Joyose.apk;EXTRACT_ONLY
+
+# HyperOS 406 Vulkan motion-vector integration inputs
+system_ext/lib64/libanf.so;EXTRACT_ONLY;FILEGROUP=athens_mivk_anf|a77ae701c20ae77acd38a7b7b6bb00302153b9e8
+system_ext/lib64/libmisuperframe.so;EXTRACT_ONLY;FILEGROUP=athens_mivk_superframe|f8bd835e34cd9e269d43b1c72d5041bca6992fa6
+system_ext/lib64/libmivk.so;EXTRACT_ONLY;FILEGROUP=athens_mivk_oem|0953d6616db05860a323ce82f33ac46071fbedb2
+
 # Athens display panel calibration
 odm/etc/mdss_dsi_athens_42_0d_0a_dsc_cmd_mi.xml
 
@@ -1780,6 +1805,14 @@ odm/etc/permissions/android.hardware.se.omapi.uicc.xml
 odm/etc/permissions/com.android.nfc_extras.xml
 odm/etc/permissions/com.nxp.mifare.xml
 
+# NFC TSM extensions (stock 406)
+system_ext/etc/permissions/com.xiaomi.nfc.xml|274273b82cc8a8534a4e84ade813d9ad8de6b24e
+system_ext/framework/com.xiaomi.nfc.jar|b063198b21d3ff4332f6c678f5724d9b6f74ef17
+# MITSMClient requests com.nxp.nfc.nq. Give that library name the modern NXP
+# implementation used by XMNfcNci, which uses the NFC OEM extension APIs.
+system_ext/framework/com.nxp.nfc.jar:system_ext/framework/com.nxp.nfc.nq.jar;TRYSRCFIRST|9415dc0f880afe537d88d5f2e0af3eef59aa49dd
+vendor/lib64/libnfc_vendor_extn.so|8bf1c69869b53e8a9d3786b88461414831930fd7
+
 # ── StrongBox / Weaver / AuthSecret（NXP）─────────────────────────────────
 #   keymint3-service.strongbox.nxp → libjc_keymint3.nxp.so, libjc_keymint_transport_nxp.so
 #   weaver-service.nxp-qti         → ese_weaver.so, vendor.xiaomi.hardware.miauthsecretd-V1-ndk.so
@@ -1817,10 +1850,12 @@ odm/etc/permissions/android.hardware.hardware_keystore.jc-strongbox-keymint3.nxp
 #   sixth_wrapper_cfg.xml                ← libar-pal.so
 #   libsiaalgocal.so / libtical.so       ← libaudiocorehal.qti.so
 odm/etc/FM_CAM.bin
+odm/etc/audio/audio_effects_config.json
 odm/etc/audio/audio_module_config_primary.xml
 odm/etc/audio/sku_canoe_qssi/audio_policy_configuration.xml
 odm/etc/audio/spk_cal_silence.wav
 odm/etc/audio_effects_config.xml
+odm/etc/audio_game_effect_items.xml
 odm/etc/audio_policy_engine_configuration_mi.xml
 odm/etc/audio_policy_engine_default_stream_volumes_mi.xml
 odm/etc/audio_policy_engine_product_strategies_mi.xml
@@ -1878,6 +1913,38 @@ odm/lib64/libtical.so
 # SIA91xx speaker amp firmware required at kernel driver probe.
 odm/firmware/sipa.bin
 
+# HyperOS 406 Calculator
+product/data-app/MIUICalculator/MIUICalculator.apk;EXTRACT_ONLY;FILEGROUP=athens_miui_calculator_apk|30f71f7f58747a313c89b9587b8543399e01a85e
+
+# Mi Push
+product/app/split-XiaomiServiceFrameworkCN/auth-master.apk;EXTRACT_ONLY;FILEGROUP=athens_xmsf_auth_apk
+product/app/split-XiaomiServiceFrameworkCN/auth-xxhdpi.apk;EXTRACT_ONLY;FILEGROUP=athens_xmsf_auth_density_apk
+product/app/split-XiaomiServiceFrameworkCN/oauth-master.apk;EXTRACT_ONLY;FILEGROUP=athens_xmsf_oauth_apk
+product/app/split-XiaomiServiceFrameworkCN/oauth-xxhdpi.apk;EXTRACT_ONLY;FILEGROUP=athens_xmsf_oauth_density_apk
+product/app/split-XiaomiServiceFrameworkCN/prefetch-master.apk;EXTRACT_ONLY;FILEGROUP=athens_xmsf_prefetch_apk
+product/app/split-XiaomiServiceFrameworkCN/prefetch-xxhdpi.apk;EXTRACT_ONLY;FILEGROUP=athens_xmsf_prefetch_density_apk
+product/app/split-XiaomiServiceFrameworkCN/split-XiaomiServiceFrameworkCN-arm64_v8a.apk;EXTRACT_ONLY;FILEGROUP=athens_xmsf_abi_apk
+product/app/split-XiaomiServiceFrameworkCN/split-XiaomiServiceFrameworkCN-master.apk;EXTRACT_ONLY;FILEGROUP=athens_xmsf_base_apk
+product/app/split-XiaomiServiceFrameworkCN/split-XiaomiServiceFrameworkCN-xxhdpi.apk;EXTRACT_ONLY;FILEGROUP=athens_xmsf_density_apk
+
+# Smart cards web extension.
+product/app/MINextpay/MINextpay.apk;EXTRACT_ONLY|585216cb271d0afb138c9396b5d141b3cc840cae
+
+# UnionPay trusted service and its app-private JNI libraries.
+product/app/UPTsmService/UPTsmService.apk;EXTRACT_ONLY
+product/app/UPTsmService/lib/arm64/libDeepNetV2.so;EXTRACT_ONLY
+product/app/UPTsmService/lib/arm64/libcwlive.so;EXTRACT_ONLY
+product/app/UPTsmService/lib/arm64/libenlic.so;EXTRACT_ONLY
+product/app/UPTsmService/lib/arm64/libentryexpro.so;EXTRACT_ONLY
+product/app/UPTsmService/lib/arm64/libupbio_net.so;EXTRACT_ONLY
+product/app/UPTsmService/lib/arm64/libupliveness.so;EXTRACT_ONLY
+product/app/UPTsmService/lib/arm64/libuptsmaddonmi.so;EXTRACT_ONLY
+product/app/UPTsmService/lib/arm64/libuptsmservice.so;EXTRACT_ONLY
+product/app/UPTsmService/lib/arm64/libxdjacrypto.so;EXTRACT_ONLY
+
+# Original Bluetooth audio IPC for the opt-in Adaptive bridge.
+vendor/lib64/btaudio_offload_if.so:vendor/lib64/btaudio_offload_if_stock.so;EXTRACT_ONLY;FILEGROUP=athens_btaudio_offload_if_stock;FIX_SONAME
+
 # MiSys - Xiaomi Camera watermark resource synchronization
 vendor/bin/hypsys_vendor
 vendor/bin/hw/vendor.xiaomi.hardware.misys.core-service
@@ -1889,15 +1956,3 @@ vendor/etc/vintf/manifest/vendor.xiaomi.hardware.misys.core.xml
 vendor/lib64/vendor.xiaomi.hardware.blackbox-V2-ndk.so
 vendor/lib64/vendor.xiaomi.hardware.misys.common-V3-ndk.so
 vendor/lib64/vendor.xiaomi.hardware.misys.core-V1-ndk.so
-
-# Stock inputs for the shared Athens aptX and MiPush modules
-product/app/split-XiaomiServiceFrameworkCN/auth-master.apk;EXTRACT_ONLY;FILEGROUP=athens_xmsf_auth_apk
-product/app/split-XiaomiServiceFrameworkCN/auth-xxhdpi.apk;EXTRACT_ONLY;FILEGROUP=athens_xmsf_auth_density_apk
-product/app/split-XiaomiServiceFrameworkCN/oauth-master.apk;EXTRACT_ONLY;FILEGROUP=athens_xmsf_oauth_apk
-product/app/split-XiaomiServiceFrameworkCN/oauth-xxhdpi.apk;EXTRACT_ONLY;FILEGROUP=athens_xmsf_oauth_density_apk
-product/app/split-XiaomiServiceFrameworkCN/prefetch-master.apk;EXTRACT_ONLY;FILEGROUP=athens_xmsf_prefetch_apk
-product/app/split-XiaomiServiceFrameworkCN/prefetch-xxhdpi.apk;EXTRACT_ONLY;FILEGROUP=athens_xmsf_prefetch_density_apk
-product/app/split-XiaomiServiceFrameworkCN/split-XiaomiServiceFrameworkCN-arm64_v8a.apk;EXTRACT_ONLY;FILEGROUP=athens_xmsf_abi_apk
-product/app/split-XiaomiServiceFrameworkCN/split-XiaomiServiceFrameworkCN-master.apk;EXTRACT_ONLY;FILEGROUP=athens_xmsf_base_apk
-product/app/split-XiaomiServiceFrameworkCN/split-XiaomiServiceFrameworkCN-xxhdpi.apk;EXTRACT_ONLY;FILEGROUP=athens_xmsf_density_apk
-vendor/lib64/btaudio_offload_if.so:vendor/lib64/btaudio_offload_if_stock.so;EXTRACT_ONLY;FILEGROUP=athens_btaudio_offload_if_stock;FIX_SONAME

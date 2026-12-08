@@ -1,0 +1,2 @@
+# The optional SurfaceFlinger subscriber uses the existing graphics composer Binder rules.
+allow surfaceflinger vendor_hal_framemaster_xiaomi_service:service_manager find;

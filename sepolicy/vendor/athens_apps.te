@@ -1,0 +1,7 @@
+# Athens app-domain additions. Keep this file limited to vendor configuration
+# reads; further rules are added only from avc: denied after a boot test.
+
+# The stock camera reads its vendor configuration and plugin metadata. The
+# plugins themselves are loaded by the camera provider, not by the app.
+allow platform_app vendor_configs_file:dir r_dir_perms;
+allow platform_app vendor_configs_file:file r_file_perms;

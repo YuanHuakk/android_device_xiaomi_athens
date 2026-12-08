@@ -2,7 +2,10 @@
 # SPDX-FileCopyrightText: 2026 The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
 
+import hashlib
 import re
+import subprocess
+import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -90,15 +93,54 @@ def fixup_aosp_audio_volumes(ctx, file, file_path, *args, **kwargs):
     path.write_text(content)
 
 
+def fixup_novatek_touch_scan_log(ctx, file, file_path, *args, **kwargs):
+    """Drop the missing second string argument from the 406 touch-scan error log."""
+    path = Path(file_path)
+    data = path.read_bytes()
+    stock_hash = "9c172c695a2884ffa91ce0ddef3ef6ec46c56a3578e1f9f320cf7655eda7b099"
+    fixed_hash = "fca9d061beab72c7e38f572e8b0c126464c109f7f39078fc00d30579b694151e"
+    source_hash = hashlib.sha256(data).hexdigest()
+    if source_hash == fixed_hash:
+        return
+    if source_hash != stock_hash:
+        raise ValueError(f"{path}: unexpected Novatek daemon SHA-256 {source_hash}")
+
+    original = b"Close TouchInfo Detector(Scan dir failed for %s, %s)\n\0"
+    corrected = b"Close TouchInfo Detector(Scan dir failed for %s)\n\0"
+    if data.count(original) != 1:
+        raise ValueError(f"{path}: expected one Novatek touch-scan error format")
+
+    # Keep the ELF layout intact and leave the failed scan on its normal exit path.
+    fixed = data.replace(original, corrected.ljust(len(original), b"\0"))
+    if hashlib.sha256(fixed).hexdigest() != fixed_hash:
+        raise ValueError(f"{path}: unexpected Novatek daemon SHA-256 after fixup")
+    path.write_bytes(fixed)
+
+
+def fixup_supernight_raw_protection(ctx, file, file_path, *args, **kwargs):
+    """Use RW during SuperNight decryption and R afterward."""
+    path = Path(file_path)
+    data = bytearray(path.read_bytes())
+    stock_hash = "bc99d7e100d6f3f3415e34a65eef9347a5f5560f7b769ca1ef45042134f47c6f"
+    fixed_hash = "ac81b956e569bdc4e2e6b7c03653ef90db7fb940d983a770e318235ad1b4cccc"
+    source_hash = hashlib.sha256(data).hexdigest()
+    if source_hash == fixed_hash:
+        return
+    if source_hash != stock_hash:
+        raise ValueError(f"{path}: unexpected SuperNight RAW SHA-256 {source_hash}")
+
+    # DecryptSection only changes protection on data pages before .text.
+    # The mprotect flags are passed in w2 on AArch64.
+    data[0x3EF27C:0x3EF280] = bytes.fromhex("62 00 80 52")  # mov w2, #3 (RW)
+    data[0x3EF90C:0x3EF910] = bytes.fromhex("22 00 80 52")  # mov w2, #1 (R)
+    if hashlib.sha256(data).hexdigest() != fixed_hash:
+        raise ValueError(f"{path}: unexpected SuperNight RAW SHA-256 after fixup")
+    path.write_bytes(data)
+
+
 blob_fixups: blob_fixups_user_type = {
-    # This is the CN Athens camera. AOSP lacks the MIUI region properties used by
-    # the HAL's global fallback, while the camera app defaults to the CN schema.
-    # Keep both beauty table variants on their matching stock CN configuration.
-    "odm/lib64/hw/camera.qcom.core.so": blob_fixup()
-    .replace_needed("libtinyxml2.so", "libtinyxml2-v36.so")
-    .binary_regex_replace(
-        rb"odm/etc/camera/beauty_config_gl(_8g)?\.json",
-        rb"odm/etc/camera/beauty_config_cn\1.json",
+    "odm/bin/hw/vendor.novatek.hardware.visdisplaysrv-service": blob_fixup().call(
+        fixup_novatek_touch_scan_log, need_tmp_dir=False
     ),
     # Remove private output types unsupported by the AOSP audio HAL.
     "odm/etc/audio/audio_module_config_primary.xml": blob_fixup()
@@ -106,7 +148,18 @@ blob_fixups: blob_fixups_user_type = {
     .regex_replace(r"virtual_deep_buffer,\s*|,\s*virtual_deep_buffer", "")
     .regex_replace(r'(?s)<devicePort\s+tagName="Multiroute"[^>]*>.*?</devicePort>', "")
     .regex_replace(r'<route\s+[^>]*sink="Multiroute"[^>]*/>', "")
-    .regex_replace(r"\s*audio/vnd\.mi\.mihc", ""),
+    .regex_replace(r"\s*audio/vnd\.mi\.mihc", "")
+    # The ODM policy takes precedence. The PAL bit-perfect path uses the USB headset device ID.
+    .regex_replace(
+        r'(?m)^([ \t]*)(<mixPort name="hifi_playback" role="source">\s*</mixPort>)'
+        r'(?!\s*<mixPort name="bit_perfect_playback")',
+        r'\1\2\n\1<mixPort name="bit_perfect_playback" role="source" flags="BIT_PERFECT" />',
+    )
+    .regex_replace(
+        r'(<route type="mix" sink="usb_headset" sources=")(?![^"]*\bbit_perfect_playback\b)'
+        r'([^"]+)("\s*/>)',
+        r'\1\2,bit_perfect_playback\3',
+    ),
     "odm/etc/audio_policy_engine_stream_volumes_mi.xml": blob_fixup().call(
         fixup_aosp_audio_volumes, need_tmp_dir=False
     ),
@@ -143,6 +196,12 @@ blob_fixups: blob_fixups_user_type = {
     .clear_symbol_version("AHardwareBuffer_unlock")
     .clear_symbol_version("AHardwareBuffer_lock")
     .clear_symbol_version("AHardwareBuffer_isSupported"),
+    "odm/lib64/libmi_supernight_raw.so": blob_fixup().call(
+        fixup_supernight_raw_protection, need_tmp_dir=False
+    ),
+    # AOSP libEGL exports this entry point without Xiaomi's LIBEGL symbol version.
+    "odm/lib64/camera/plugins/com.xiaomi.plugin.watermarkV2.so": blob_fixup()
+    .clear_symbol_version("eglGetNativeClientBufferANDROID"),
     (
         "odm/lib64/camera/components/com.qti.node.dewarp.so",
         "odm/lib64/vendor.qti.hardware.camera.offlinecamera-service-impl.so",
@@ -201,6 +260,15 @@ blob_fixups: blob_fixups_user_type = {
         "odm/lib64/libmicamera_hal_core.so",
         "odm/lib64/libsimulation.so",
     ): blob_fixup().replace_needed("libtinyxml2.so", "libtinyxml2-v36.so"),
+    # This is the CN Athens camera. AOSP lacks the MIUI region properties used by
+    # the HAL's global fallback, while the camera app defaults to the CN schema.
+    # Keep both beauty table variants on their matching stock CN configuration.
+    "odm/lib64/hw/camera.qcom.core.so": blob_fixup()
+    .replace_needed("libtinyxml2.so", "libtinyxml2-v36.so")
+    .binary_regex_replace(
+        rb"odm/etc/camera/beauty_config_gl(_8g)?\.json",
+        rb"odm/etc/camera/beauty_config_cn\1.json",
+    ),
     ("vendor/lib64/libcameraopt.so",): blob_fixup().add_needed(
         "libprocessgroup_shim.so"
     ),
@@ -213,6 +281,28 @@ module = ExtractUtilsModule(
     lib_fixups=lib_fixups,
     namespace_imports=namespace_imports,
 )
+
+
+def extract_joyose_display_profiles(_ctx):
+    proprietary = Path(module.vendor_path) / "proprietary"
+    apk = proprietary / "product/pangu/system/app/Joyose/Joyose.apk"
+    defaults = proprietary / "odm/etc/default_cloud.json"
+    if not apk.exists() and not defaults.exists():
+        # A partial extraction can select just another blob section.
+        return
+    subprocess.run(
+        [
+            sys.executable,
+            Path(__file__).resolve().parent / "joyose/extract_profiles.py",
+            "--joyose-apk", apk,
+            "--odm-defaults", defaults,
+            "--output", proprietary / "product/etc/display/athens_joyose_game_profiles.json",
+        ],
+        check=True,
+    )
+
+
+module.add_postprocess_fn(extract_joyose_display_profiles)
 
 if __name__ == "__main__":
     utils = ExtractUtils.device_with_common(module, "sm8850-common", module.vendor)

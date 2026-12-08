@@ -1,5 +1,25 @@
 // SPDX-License-Identifier: Apache-2.0
 
+// Keep distinct APEX APK basenames so the signing metadata stays unambiguous.
+android_app_import {
+    name: "AthensStockXMNfcNci",
+    enabled: select(soong_config_variable("athens_stock_nfc", "enabled"), {
+        true: true,
+        default: false,
+    }),
+    apk: "inputs/XMNfcNci.apk",
+    apex_available: ["com.android.nfcservices"],
+    privileged: true,
+    presigned: true,
+    preprocessed: true,
+    // HyperOS compresses this APK's dex. Keep its signature and aligned JNI.
+    skip_preprocessed_apk_checks: true,
+    enforce_uses_libs: false,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
 filegroup {
     name: "AthensStockMiuiFrameworkDex",
     enabled: select(soong_config_variable("athens_stock_nfc", "enabled"), {
@@ -7,4 +27,36 @@ filegroup {
         default: false,
     }),
     srcs: ["inputs/miui-framework.jar"],
+}
+
+android_app_import {
+    name: "AthensStockSecureElement",
+    enabled: select(soong_config_variable("athens_stock_nfc", "enabled"), {
+        true: true,
+        default: false,
+    }),
+    apk: "inputs/SecureElement.apk",
+    apex_available: ["com.android.nfcservices"],
+    presigned: true,
+    preprocessed: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "AthensStockMITSMClient",
+    enabled: select(soong_config_variable("athens_stock_nfc", "enabled"), {
+        true: true,
+        default: false,
+    }),
+    apk: "inputs/MITSMClient.apk",
+    filename: "MITSMClient.apk",
+    system_ext_specific: true,
+    presigned: true,
+    preprocessed: true,
+    enforce_uses_libs: false,
+    dex_preopt: {
+        enabled: false,
+    },
 }

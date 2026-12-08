@@ -1,0 +1,20 @@
+android_app {
+    name: "AthensNfcCompat",
+    srcs: [
+        "src/**/*.aidl",
+        "src/**/*.java",
+    ],
+    aidl: {
+        local_include_dirs: ["src"],
+    },
+    system_ext_specific: true,
+    privileged: true,
+    certificate: "nfc",
+    platform_apis: true,
+    libs: ["framework-nfc.stubs.system"],
+    enforce_uses_libs: false,
+    dex_preopt: {
+        enabled: false,
+    },
+    privapp_allowlist: "privapp-permissions-athens-nfc-compat.xml",
+}

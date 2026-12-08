@@ -1,0 +1,3 @@
+ro.infinity.  u:object_r:athens_release_info_prop:s0 prefix string
+ro.modversion u:object_r:athens_release_info_prop:s0 exact string
+ro.config.infinity.athens_thermal_scene u:object_r:athens_thermal_config_prop:s0 exact bool

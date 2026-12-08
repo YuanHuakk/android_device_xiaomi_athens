@@ -1,0 +1,6 @@
+service vendor.athens-thermal-scene /vendor/bin/hw/vendor.infinityx.athens.thermal-service
+    class late_start
+    user system
+    group system
+    disabled
+    interface aidl vendor.infinityx.athens.thermal.IAthensGameThermal/default

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<permissions>
+    <privapp-permissions package="com.miui.tsmclient">
+        <deny-permission name="android.permission.CLEAR_APP_CACHE" />
+        <deny-permission name="android.permission.SCHEDULE_EXACT_ALARM" />
+        <deny-permission name="android.permission.UWB_PRIVILEGED" />
+        <!-- Already allowlisted for the NFC app in the same shared UID. -->
+        <deny-permission name="android.permission.REAL_GET_TASKS" />
+    </privapp-permissions>
+</permissions>

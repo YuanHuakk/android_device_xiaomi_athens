@@ -36,9 +36,35 @@ ODM_MANIFEST_FILES := \
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
     $(DEVICE_PATH)/configs/vintf/compatibility_matrix.athens.xml
 
+ifeq ($(TARGET_PRODUCT):$(ATHENS_APTX_ADAPTIVE_TEST_BUILD),infinity_athens:true)
+DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
+    $(DEVICE_PATH)/compat/aptx_adaptive_stock/compatibility_matrix.aptx_adaptive.xml
+endif
+
+ifeq ($(TARGET_PRODUCT):$(ATHENS_WLAN_READBACK_TEST_BUILD),infinity_athens:true)
+DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
+    $(DEVICE_PATH)/compat/wlan_readback/compatibility_matrix.wlan_readback.xml
+BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/compat/wlan_readback/sepolicy/vendor
+BOARD_SEPOLICY_M4DEFS += target_athens_wlan_readback=true
+endif
+
 # SELinux policy
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
+ifeq ($(TARGET_PRODUCT):$(ATHENS_SCONFIG_SINGLE_WRITER_TEST_BUILD),infinity_athens:true)
+BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/sconfig/vendor
+BOARD_SEPOLICY_M4DEFS += athens_sconfig_single_writer=true
+DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
+    $(DEVICE_PATH)/compat/thermal-mode/compatibility_matrix.xml
+endif
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
+ifeq ($(TARGET_PRODUCT),infinity_athens)
+ATHENS_STOCK_NFC_BUILD ?= true
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/infinity/private
+endif
+ifeq ($(TARGET_PRODUCT):$(ATHENS_STOCK_NFC_BUILD),infinity_athens:true)
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/stock-nfc/private
+BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/stock-nfc/vendor
+endif
 ifneq ($(filter custom_athens lineage_athens,$(TARGET_PRODUCT)),)
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/rom-version/private
 endif
@@ -71,6 +97,20 @@ PRODUCT_COPY_FILES += \
 
 # Device properties
 TARGET_ODM_PROP += $(DEVICE_PATH)/configs/properties/odm.prop
+
+ifeq ($(TARGET_PRODUCT),infinity_athens)
+ATHENS_406_PROPS := $(DEVICE_PATH)/configs/properties/stock-406
+TARGET_FS_CONFIG_GEN += $(DEVICE_PATH)/configs/properties/config.fs
+TARGET_PRODUCT_PROP += $(DEVICE_PATH)/configs/properties/platform-config-import.prop
+TARGET_SYSTEM_PROP += $(ATHENS_406_PROPS)/system.prop
+TARGET_SYSTEM_EXT_PROP += $(ATHENS_406_PROPS)/system_ext.prop
+TARGET_PRODUCT_PROP += $(ATHENS_406_PROPS)/product.prop
+TARGET_VENDOR_PROP += $(ATHENS_406_PROPS)/vendor.prop
+TARGET_ODM_PROP += $(ATHENS_406_PROPS)/odm.prop
+TARGET_SYSTEM_DLKM_PROP += $(ATHENS_406_PROPS)/system_dlkm.prop
+TARGET_VENDOR_DLKM_PROP += $(ATHENS_406_PROPS)/vendor_dlkm.prop
+TARGET_ODM_DLKM_PROP += $(ATHENS_406_PROPS)/odm_dlkm.prop
+endif
 
 # Partition sizes
 BOARD_SUPER_PARTITION_SIZE := 16106127360

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string-array name="platform_internal_service_features" translatable="false">
+        <item>org.lineageos.globalactions</item>
+        <item>org.lineageos.hardware</item>
+        <item>org.lineageos.health</item>
+        <item>org.lineageos.livedisplay</item>
+        <item>org.lineageos.profiles</item>
+        <item>org.lineageos.settings</item>
+        <item>org.lineageos.trust</item>
+    </string-array>
+</resources>

@@ -1,0 +1,47 @@
+aidl_interface {
+    name: "vendor.infinityx.athens.thermal",
+    owner: "infinityx",
+    vendor_available: true,
+    local_include_dir: "aidl",
+    srcs: ["aidl/vendor/infinityx/athens/thermal/*.aidl"],
+    stability: "vintf",
+    frozen: true,
+    versions_with_info: [{
+        version: "1",
+        imports: [],
+    }, {
+        version: "2",
+        imports: [],
+    }],
+    backend: {
+        cpp: { enabled: false },
+        ndk: { enabled: true },
+        java: { sdk_version: "module_current" },
+    },
+}
+
+cc_binary {
+    name: "vendor.infinityx.athens.thermal-service",
+    vendor: true,
+    relative_install_path: "hw",
+    srcs: [
+        "ExactSconfigNode.cpp",
+        "GameThermalService.cpp",
+        "ThermalSceneLease.cpp",
+        "VendorOwnershipJournal.cpp",
+    ],
+    cpp_std: "c++20",
+    shared_libs: [
+        "libbase",
+        "libbinder_ndk",
+        "vendor.infinityx.athens.thermal-V2-ndk",
+    ],
+    vintf_fragments: ["manifest.xml"],
+}
+
+prebuilt_etc {
+    name: "athens_thermal_groups_406",
+    src: "athens_thermal_groups_406_cn.json",
+    filename: "athens_thermal_groups_406.json",
+    product_specific: true,
+}

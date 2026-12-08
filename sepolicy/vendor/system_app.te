@@ -4,3 +4,14 @@ get_prop(system_app, vendor_aware_prop)
 hal_client_domain(system_app, hal_mlipay)
 get_prop(system_app, vendor_fp_prop)
 get_prop(system_app, vendor_payment_security_prop)
+
+# GameSpace and the stock MIUI game panel query the Novatek MEMC frame ratio and the
+# display-feature state so the FPS readout shows the post-interpolation frame rate.
+get_prop(system_app, vendor_displayfeature_prop)
+allow system_app {
+    hal_visdisplaysrv_service
+    vendor_hal_framemaster_xiaomi_service
+    vendor_hal_displayfeature_xiaomi_service
+}:service_manager find;
+binder_call(system_app, hal_visdisplaysrv_default)
+binder_call(system_app, vendor_hal_displayfeature_xiaomi_default)
