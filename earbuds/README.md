@@ -126,10 +126,10 @@ the factory implementation does. These are source-level integrations, not a
 claim that every listed model's firmware has been tested.
 
 The updated AthensEarbuds module builds successfully. A temporary component on
-an r6 device completed Xiaomi Buds 6 authentication and returned six real config-11
+an Athens device completed Xiaomi Buds 6 authentication and returned six real config-11
 state replies across two open/close sessions (mode 0, modeMask 7, no errors or
 command timeouts). A command-line Messenger client exercised the installed
-service; it sent no SET_MODE requests and did not open a UI. The original r6
+service; it sent no SET_MODE requests and did not open a UI. The original
 component was restored after this check. Actual mode switching, Settings UI,
 AirPods and other models were not tested in this validation, and no new full OTA
 was built.
