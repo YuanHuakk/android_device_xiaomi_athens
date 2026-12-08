@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
 runtime_resource_overlay {
     name: "AthensNfcUiOverlay",
+    enabled: select(soong_config_variable("athens_stock_nfc", "enabled"), {
+        true: true,
+        default: false,
+    }),
     certificate: "platform",
     system_ext_specific: true,
     // The stock APK does not declare its chooser UI resources as overlayable.

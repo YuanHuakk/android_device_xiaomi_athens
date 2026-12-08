@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
 runtime_resource_overlay {
     name: "AthensTsmTapUiOverlay",
+    enabled: select(soong_config_variable("athens_stock_nfc", "enabled"), {
+        true: true,
+        default: false,
+    }),
     certificate: "platform",
     system_ext_specific: true,
     sdk_version: "current",

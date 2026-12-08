@@ -1889,3 +1889,15 @@ vendor/etc/vintf/manifest/vendor.xiaomi.hardware.misys.core.xml
 vendor/lib64/vendor.xiaomi.hardware.blackbox-V2-ndk.so
 vendor/lib64/vendor.xiaomi.hardware.misys.common-V3-ndk.so
 vendor/lib64/vendor.xiaomi.hardware.misys.core-V1-ndk.so
+
+# Stock inputs for the shared Athens aptX and MiPush modules
+product/app/split-XiaomiServiceFrameworkCN/auth-master.apk;EXTRACT_ONLY;FILEGROUP=athens_xmsf_auth_apk
+product/app/split-XiaomiServiceFrameworkCN/auth-xxhdpi.apk;EXTRACT_ONLY;FILEGROUP=athens_xmsf_auth_density_apk
+product/app/split-XiaomiServiceFrameworkCN/oauth-master.apk;EXTRACT_ONLY;FILEGROUP=athens_xmsf_oauth_apk
+product/app/split-XiaomiServiceFrameworkCN/oauth-xxhdpi.apk;EXTRACT_ONLY;FILEGROUP=athens_xmsf_oauth_density_apk
+product/app/split-XiaomiServiceFrameworkCN/prefetch-master.apk;EXTRACT_ONLY;FILEGROUP=athens_xmsf_prefetch_apk
+product/app/split-XiaomiServiceFrameworkCN/prefetch-xxhdpi.apk;EXTRACT_ONLY;FILEGROUP=athens_xmsf_prefetch_density_apk
+product/app/split-XiaomiServiceFrameworkCN/split-XiaomiServiceFrameworkCN-arm64_v8a.apk;EXTRACT_ONLY;FILEGROUP=athens_xmsf_abi_apk
+product/app/split-XiaomiServiceFrameworkCN/split-XiaomiServiceFrameworkCN-master.apk;EXTRACT_ONLY;FILEGROUP=athens_xmsf_base_apk
+product/app/split-XiaomiServiceFrameworkCN/split-XiaomiServiceFrameworkCN-xxhdpi.apk;EXTRACT_ONLY;FILEGROUP=athens_xmsf_density_apk
+vendor/lib64/btaudio_offload_if.so:vendor/lib64/btaudio_offload_if_stock.so;EXTRACT_ONLY;FILEGROUP=athens_btaudio_offload_if_stock;FIX_SONAME

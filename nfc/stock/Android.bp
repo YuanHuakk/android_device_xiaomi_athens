@@ -1,0 +1,10 @@
+// SPDX-License-Identifier: Apache-2.0
+
+filegroup {
+    name: "AthensStockMiuiFrameworkDex",
+    enabled: select(soong_config_variable("athens_stock_nfc", "enabled"), {
+        true: true,
+        default: false,
+    }),
+    srcs: ["inputs/miui-framework.jar"],
+}
