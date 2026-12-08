@@ -1,6 +1,10 @@
 # Generated/proprietary inputs and build output
 /camera/*.apk
 /camera/*.idsig
+/earbuds/inputs/
+/nfc/*.apk
+/nfc/*.idsig
+/nfc/stock/inputs/
 /tips/*.apk
 /vendor/
 /out/
@@ -24,4 +28,3 @@ __pycache__/
 .env.*
 
 .ruff_cache/
-/earbuds/inputs/
