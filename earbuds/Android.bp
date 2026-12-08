@@ -11,11 +11,14 @@ android_app {
     }),
     // Resolve the same-ROM hidden SDP/classic L2CAP API before framework's module stubs.
     sdk_version: "core_platform",
-    libs: [
-        "framework-bluetooth.impl",
-        "framework",
-        "framework-res",
-    ],
+    libs: select(soong_config_variable("athens_hfcl", "earbuds"), {
+        true: [
+            "framework-bluetooth.impl",
+            "framework",
+            "framework-res",
+        ],
+        default: [],
+    }),
     certificate: "platform",
     privileged: true,
     system_ext_specific: true,
