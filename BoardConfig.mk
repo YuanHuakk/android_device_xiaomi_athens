@@ -59,6 +59,7 @@ endif
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
 ifeq ($(TARGET_PRODUCT),infinity_athens)
 ATHENS_STOCK_NFC_BUILD ?= true
+BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/infinity/vendor
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/infinity/private
 endif
 ifeq ($(TARGET_PRODUCT):$(ATHENS_STOCK_NFC_BUILD),infinity_athens:true)

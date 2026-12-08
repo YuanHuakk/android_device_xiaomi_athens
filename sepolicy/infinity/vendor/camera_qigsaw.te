@@ -1,0 +1,3 @@
+# The Infinity camera loads Qigsaw libraries from its private data directory.
+allow platform_app app_data_file:file execute;
+allow platform_app_36 app_data_file:file execute;

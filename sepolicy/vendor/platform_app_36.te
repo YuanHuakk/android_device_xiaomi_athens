@@ -12,8 +12,3 @@ get_prop(platform_app_36, vendor_camera_p3enable_prop)
 get_prop(platform_app_36, vendor_fp_prop)
 
 allow platform_app_36 { proc_pressure_cpu proc_pressure_mem }:file r_file_perms;
-
-# MiuiCamera dlopen()s Qigsaw feature libraries extracted into its private data
-# directory (camera beauty and panorama plugins). app_data_file is also the
-# type used for platform apps by the stock seapp_contexts mapping.
-allow platform_app_36 app_data_file:file execute;
