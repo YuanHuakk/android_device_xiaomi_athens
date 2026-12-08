@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<permissions>
+    <library name="com.xiaomi.nfc"
+        file="/system_ext/framework/athens-stock-xiaomi-nfc.jar"
+        dependency="athens-stock-nfc-raw-cleanup" />
+</permissions>

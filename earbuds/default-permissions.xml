@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<exceptions>
+    <exception package="com.xiaomi.bluetooth">
+        <permission name="android.permission.BLUETOOTH_CONNECT" fixed="true" />
+        <permission name="android.permission.BLUETOOTH_SCAN" fixed="true" />
+    </exception>
+</exceptions>

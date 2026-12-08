@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- HyperOS OS4.0.6.0.XPICNXM DevicesAndroidOverlay uses native pixels. -->
+    <dimen name="rounded_corner_radius">166px</dimen>
+    <dimen name="rounded_corner_radius_bottom">166px</dimen>
+    <dimen name="rounded_corner_radius_top">166px</dimen>
+</resources>

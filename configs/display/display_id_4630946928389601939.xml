@@ -1,7 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Athens stock panel brightness-to-nits calibration. HBM/HDR policy is not
-     imported: stock zero HDR coverage and timing do not match AOSP behavior. -->
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 <displayConfiguration>
+    <!-- Global Brightness-Nit mapping -->
     <screenBrightnessMap>
         <point>
             <value>0.000366256</value>
@@ -44,6 +43,47 @@
             <nits>10000.0</nits>
         </point>
     </screenBrightnessMap>
+    <!-- root node for HBM-->
+    <highBrightnessMode enabled="true">
+        <!-- Transition point brightness from normal to HBM mode -->
+        <transitionPoint>0.411976560</transitionPoint>
+        <!-- Minimum lux to enter HBM -->
+        <minimumLux>8000</minimumLux>
+        <!-- Time limitation for HBM-->
+        <timing>
+            <timeWindowSecs>0</timeWindowSecs>
+            <timeMaxSecs>0</timeMaxSecs>
+            <timeMinSecs>0</timeMinSecs>
+        </timing>
+        <!--Refresh rate limitation when the device is in HBM -->
+        <!-- <refreshRate>
+            <minimum>0</minimum>
+            <maximum>0</maximum>
+        </refreshRate> -->
+        <!-- Thermal limitation for HBM -->
+        <thermalStatusLimit>critical</thermalStatusLimit>
+        <!-- Low power mode limitation for HBM -->
+        <allowInLowPowerMode>true</allowInLowPowerMode>
+        <minimumHdrPercentOfScreen>0</minimumHdrPercentOfScreen>
+        <sdrHdrRatioMap>
+            <point>
+                <sdrNits>1.0</sdrNits>
+                <hdrRatio>8.0</hdrRatio>
+            </point>
+            <point>
+                <sdrNits>2200.0</sdrNits>
+                <hdrRatio>8.0</hdrRatio>
+            </point>
+        </sdrHdrRatioMap>
+    </highBrightnessMode>
     <ambientLightHorizonLong>3000</ambientLightHorizonLong>
     <ambientLightHorizonShort>1000</ambientLightHorizonShort>
+    <idleScreenRefreshRateTimeout>
+        <luxThresholds>
+           <point>
+              <lux>0</lux>
+              <timeout>1100</timeout>
+           </point>
+       </luxThresholds>
+    </idleScreenRefreshRateTimeout>
 </displayConfiguration>

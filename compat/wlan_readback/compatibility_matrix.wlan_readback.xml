@@ -1,0 +1,11 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<compatibility-matrix version="7.0" type="framework">
+    <hal format="aidl" optional="true">
+        <name>vendor.infinityx.wifi</name>
+        <version>1-2</version>
+        <interface>
+            <name>IAthensWlanReadback</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+</compatibility-matrix>

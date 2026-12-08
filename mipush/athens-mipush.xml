@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<config>
+    <allow-in-power-save-except-idle package="com.xiaomi.xmsf" />
+    <exempt-from-cached-app-freezer package="com.xiaomi.xmsf" process="com.xiaomi.xmsf" />
+    <exempt-from-cached-app-freezer package="com.xiaomi.xmsf" process="com.xiaomi.xmsf:services" />
+</config>

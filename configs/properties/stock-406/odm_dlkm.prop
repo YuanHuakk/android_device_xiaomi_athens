@@ -1,0 +1,8 @@
+# Identity of the shared Qualcomm ODM kernel module image.
+ro.product.odm_dlkm.brand=Xiaomi
+ro.product.odm_dlkm.device=mivendor
+ro.product.odm_dlkm.model=Xiaomi for arm64
+ro.product.odm_dlkm.name=mivendor
+ro.odm_dlkm.build.fingerprint=Xiaomi/mivendor/mivendor:16/BQ2A.260225.001-BP2A.250705.008/OS4.0.6.0.XPICN:user/release-keys
+ro.odm_dlkm.build.id=BQ2A.260225.001-BP2A.250705.008
+ro.odm_dlkm.build.version.incremental=OS4.0.6.0.XPICN

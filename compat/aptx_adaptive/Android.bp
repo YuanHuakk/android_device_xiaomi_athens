@@ -1,0 +1,44 @@
+// SPDX-License-Identifier: Apache-2.0
+
+cc_library_shared {
+    name: "athens_btaudio_offload_if",
+    stem: "btaudio_offload_if",
+    enabled: select(soong_config_variable("athens_bluetooth", "aptx_adaptive"), {
+        true: true,
+        default: false,
+    }),
+    vendor: true,
+    compile_multilib: "64",
+    srcs: ["BtaudioOffload.cpp"],
+    header_libs: ["libaudio_system_headers"],
+    shared_libs: [
+        "libbase",
+        "libdl",
+    ],
+}
+
+cc_library_shared {
+    name: "libathens_aptx_adaptive_v6",
+    enabled: select(soong_config_variable("athens_bluetooth", "aptx_adaptive"), {
+        true: true,
+        default: false,
+    }),
+    vendor: true,
+    compile_multilib: "64",
+    defaults: ["latest_android_hardware_bluetooth_audio_ndk_shared"],
+    srcs: ["AptxAdaptiveOffload.cpp"],
+    include_dirs: ["hardware/qcom-caf/sm8850/audio/pal/plugins/codecs"],
+    header_libs: [
+        "//hardware/qcom-caf/sm8850:libarosal_headers",
+        "//hardware/qcom-caf/sm8850:libspf-headers",
+        "libaudio_system_headers",
+        "libhardware_headers",
+    ],
+    shared_libs: [
+        "libbase",
+        "libbinder_ndk",
+        "libbluetooth_audio_session_aidl",
+        "libfmq",
+        "liblog",
+    ],
+}

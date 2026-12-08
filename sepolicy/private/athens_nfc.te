@@ -1,0 +1,3 @@
+type athens_mi_nfc_service, service_manager_type;
+
+add_service(nfc, athens_mi_nfc_service)

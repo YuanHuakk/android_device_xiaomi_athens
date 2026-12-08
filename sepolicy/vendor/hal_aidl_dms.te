@@ -1,0 +1,2 @@
+# Preserve the Dolby service's access after assigning the property a device-specific label.
+set_prop(hal_aidl_dms_default, vendor_athens_audio_effect_implementer_prop)

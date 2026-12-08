@@ -2,8 +2,19 @@
 
 # Display
 persist.sys.miui_resolution=1156,2510,480
-# The stock vivid LUT overrides Android's natural color mode on wake.
-ro.vendor.display.vivid_calibration.enable=0
+persist.sys.miui_default_resolution=1156x2510
+vendor.display.default_resolution=1156,2510
+ro.vendor.display.athens_color_management=true
+ro.vendor.display.bt2020.supported=true
+ro.vendor.display.qingshan_eyecare.enable=1
+ro.vendor.display.vivid_calibration.enable=1
+# Stock Athens Dual DPU and frame capture capabilities.
+ro.vendor.display.dualDPU.support=nt72336
+ro.vendor.display.hyperos.miDualDPU_support=true
+ro.vendor.display.dualDPU_EMVSize=1156,2510
+ro.vendor.display.frame_capture_manager.enable=true
+vendor.display.enable_cwb_notify_sensor=1
+ro.vendor.display.framemaster.enable=true
 
 # Touch
 ro.vendor.touchfeature.type=247
@@ -11,6 +22,9 @@ ro.vendor.touchfeature.type=247
 # Sensors
 ro.vendor.sensor.maxbrightness=7800
 ro.vendor.proxcal.factor=2.82
+
+# The 406 mi_thermald board sensor profiles use the stock non-white-box decoder.
+persist.vendor.aes_whitebox.encrypt=false
 
 # Fingerprint
 ro.hardware.fp.fod=true

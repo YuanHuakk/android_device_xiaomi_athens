@@ -1,0 +1,12 @@
+# Read the built-in display color settings from the Athens ODM.
+set_prop(vendor_init, vendor_athens_color_management_prop)
+get_prop(hal_graphics_composer_default, vendor_athens_color_management_prop)
+get_prop(vendor_hal_displayfeature_xiaomi_default, vendor_athens_color_management_prop)
+get_prop(vendor_displayfeature, vendor_athens_color_management_prop)
+get_prop(surfaceflinger, vendor_athens_color_management_prop)
+get_prop(system_server, vendor_athens_color_management_prop)
+
+# The framework controller discovers DisplayFeature and passes its callback binder.
+allow system_server vendor_hal_displayfeature_xiaomi_service:service_manager find;
+allow system_server vendor_hal_displayfeature_xiaomi_default:binder { call transfer };
+allow vendor_hal_displayfeature_xiaomi_default system_server:binder call;

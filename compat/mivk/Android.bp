@@ -1,0 +1,56 @@
+// SPDX-License-Identifier: Apache-2.0
+
+cc_defaults {
+    name: "athens_mivk_prebuilt_defaults",
+    enabled: select(soong_config_variable("athens_mivk", "enabled"), {
+        true: true,
+        default: false,
+    }),
+    system_ext_specific: true,
+    compile_multilib: "64",
+    strip: { none: true },
+    arch: {
+        x86_64: { enabled: false },
+        riscv64: { enabled: false },
+    },
+}
+
+cc_prebuilt_library_shared {
+    name: "libathens_mivk_anf",
+    defaults: ["athens_mivk_prebuilt_defaults"],
+    stem: "libanf",
+    srcs: ["//vendor/xiaomi/athens:athens_mivk_anf"],
+    shared_libs: ["libandroid", "libdl", "liblog", "libz"],
+}
+
+cc_prebuilt_library_shared {
+    name: "libathens_mivk_superframe",
+    defaults: ["athens_mivk_prebuilt_defaults"],
+    stem: "libmisuperframe",
+    srcs: ["//vendor/xiaomi/athens:athens_mivk_superframe"],
+    shared_libs: ["libathens_mivk_anf", "libcutils", "libdl", "liblog", "libvulkan"],
+}
+
+cc_prebuilt_library_shared {
+    name: "libathens_mivk_oem",
+    defaults: ["athens_mivk_prebuilt_defaults"],
+    stem: "libmivk",
+    srcs: ["//vendor/xiaomi/athens:athens_mivk_oem"],
+    shared_libs: [
+        "libathens_mivk_anf",
+        "libathens_mivk_superframe",
+        "libbase",
+        "libbinder",
+        "libcrypto",
+        "libcutils",
+        "libdl",
+        "libgui",
+        "libjsoncpp",
+        "liblog",
+        "libnativewindow",
+        "libui",
+        "libutils",
+        "libvndksupport",
+        "libvulkan",
+    ],
+}

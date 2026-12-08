@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<permissions>
+    <library name="athens-stock-nfc-miui-framework"
+        file="/system_ext/framework/athens-stock-nfc-miui-framework.jar" />
+    <library name="athens-stock-nfc-callback-abi"
+        file="/system_ext/framework/athens-stock-nfc-callback-abi.jar" />
+    <library name="athens-stock-nfc-raw-cleanup"
+        file="/system_ext/framework/athens-stock-nfc-raw-cleanup.jar" />
+</permissions>

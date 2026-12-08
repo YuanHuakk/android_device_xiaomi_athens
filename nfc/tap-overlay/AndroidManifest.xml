@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.miui.tsmclient.overlay.athens.tap">
+    <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="28" />
+    <application android:hasCode="false" />
+    <overlay android:targetPackage="com.miui.tsmclient"
+        android:isStatic="true" android:priority="804" />
+</manifest>

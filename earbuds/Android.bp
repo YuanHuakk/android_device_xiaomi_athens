@@ -1,0 +1,55 @@
+// SPDX-License-Identifier: Apache-2.0
+android_app {
+    name: "AthensEarbuds",
+    srcs: ["src/**/*.java"],
+    // Resolve the same-ROM hidden SDP/classic L2CAP API before framework's module stubs.
+    sdk_version: "core_platform",
+    libs: ["framework-bluetooth.impl", "framework", "framework-res"],
+    certificate: "platform",
+    privileged: true,
+    system_ext_specific: true,
+    compile_multilib: "64",
+    jni_libs: ["libathens_earbuds_auth"],
+    use_embedded_native_libs: false,
+    required: [
+        "AthensEarbudsSdk",
+        "athens-earbuds-permissions",
+        "athens-earbuds-default-permissions",
+    ],
+    // The stock SDK entry points are loaded reflectively from the pinned APK.
+    optimize: { enabled: false },
+}
+
+prebuilt_etc {
+    name: "AthensEarbudsSdk",
+    src: "inputs/BluetoothExtension.apk",
+    filename: "BluetoothExtension.apk",
+    sub_dir: "earbuds",
+    system_ext_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libathens_earbuds_auth",
+    stem: "libxm_bluetooth",
+    srcs: ["inputs/libxm_bluetooth.so"],
+    compile_multilib: "64",
+    system_ext_specific: true,
+    shared_libs: ["libandroid", "libc", "libdl", "liblog", "libm"],
+    strip: { none: true },
+}
+
+prebuilt_etc {
+    name: "athens-earbuds-permissions",
+    src: "permissions.xml",
+    filename: "privapp-permissions-athens-earbuds.xml",
+    sub_dir: "permissions",
+    system_ext_specific: true,
+}
+
+prebuilt_etc {
+    name: "athens-earbuds-default-permissions",
+    src: "default-permissions.xml",
+    filename: "default-permissions-athens-earbuds.xml",
+    sub_dir: "default-permissions",
+    system_ext_specific: true,
+}

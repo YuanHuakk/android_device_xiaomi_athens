@@ -1,0 +1,13 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.lineageos.athens.nfc"
+    android:sharedUserId="android.uid.nfc">
+    <uses-permission android:name="android.permission.NFC" />
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
+    <application android:name=".NfcCompatApplication"
+        android:allowBackup="false"
+        android:defaultToDeviceProtectedStorage="true"
+        android:directBootAware="true"
+        android:persistent="true">
+        <uses-library android:name="com.nxp.nfc.nq" android:required="false" />
+    </application>
+</manifest>

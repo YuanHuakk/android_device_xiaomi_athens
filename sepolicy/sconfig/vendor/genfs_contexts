@@ -1,0 +1,1 @@
+genfscon sysfs /devices/virtual/thermal/thermal_message/sconfig u:object_r:vendor_athens_sconfig:s0

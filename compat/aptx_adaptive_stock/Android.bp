@@ -1,0 +1,25 @@
+// SPDX-License-Identifier: Apache-2.0
+
+cc_prebuilt_library_shared {
+    name: "btaudio_offload_if_stock",
+    defaults: ["//device/xiaomi/sm8850-common:xiaomi_btaudio_offload_blob_defaults"],
+    enabled: select(soong_config_variable("athens_bluetooth", "aptx_adaptive"), {
+        true: true,
+        default: false,
+    }),
+    target: {
+        android_arm64: {
+            srcs: ["//vendor/xiaomi/athens:athens_btaudio_offload_if_stock"],
+        },
+    },
+}
+
+vintf_fragment {
+    name: "athens_aptx_adaptive_manifest",
+    enabled: select(soong_config_variable("athens_bluetooth", "aptx_adaptive"), {
+        true: true,
+        default: false,
+    }),
+    soc_specific: true,
+    src: "aptx_adaptive.xml",
+}

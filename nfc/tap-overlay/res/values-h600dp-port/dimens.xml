@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <!-- Leave room for the gesture handle below the collapsed card titles. -->
+    <dimen name="bottom_collapsed_card_bottom_margin">104dp</dimen>
+</resources>

@@ -1,0 +1,19 @@
+# Device-specific BSP and the identity of the installed Wi-Fi hardware.
+ro.odm.build.fingerprint=Redmi/athens/athens:16/BQ2A.260225.001-BP2A.250705.008/OS4.0.6.0.XPICN:user/release-keys
+ro.odm.build.id=BQ2A.260225.001-BP2A.250705.008
+ro.odm.build.version.incremental=OS4.0.6.0.XPICN
+ro.vendor.build.fingerprint=Redmi/athens/athens:16/BQ2A.260225.001-BP2A.250705.008/OS4.0.6.0.XPICN:user/release-keys
+ro.vendor.kernel.build=gki_prebuild
+ro.soc.model=SM8850
+ro.hardware.wlan.vendor=qcom
+ro.hardware.wlan.chip=qca_cld3_peach_v2
+ro.hardware.wlan.mimo=1
+ro.hardware.wlan.dbs=2
+
+# KeyMint is provisioned for the physical Athens device. Keep these fields
+# explicit because the framework otherwise falls back to the shared vendor image.
+ro.product.brand_for_attestation=Redmi
+ro.product.device_for_attestation=athens
+ro.product.manufacturer_for_attestation=Xiaomi
+ro.product.model_for_attestation=M511CD
+ro.product.name_for_attestation=athens

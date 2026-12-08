@@ -1,0 +1,2 @@
+vendor_restricted_prop(vendor_athens_nfc_chip_model_prop)
+set_prop(vendor_init, vendor_athens_nfc_chip_model_prop)

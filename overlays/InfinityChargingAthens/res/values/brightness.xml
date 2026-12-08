@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <!-- Stock SDR-to-HBM transition: 850 nits on the Athens panel calibration. -->
+    <item name="config_appWindowBrightnessOverrideCap" format="float" type="dimen">0.411976560</item>
+</resources>

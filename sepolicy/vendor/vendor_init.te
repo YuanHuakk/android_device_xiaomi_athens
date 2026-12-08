@@ -3,3 +3,5 @@ get_prop(vendor_init, powerctl_prop)
 allow vendor_init { migt_dev vendor_miev_device }:chr_file getattr;
 allow vendor_init vendor_ntsync_device:chr_file getattr;
 set_prop(vendor_init, vendor_board_family_prop)
+set_prop(vendor_init, vendor_athens_misound_disabled_prop)
+set_prop(vendor_init, vendor_athens_audio_effect_implementer_prop)

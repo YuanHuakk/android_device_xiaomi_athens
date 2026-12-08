@@ -6,6 +6,18 @@ ro.product.mod_device u:object_r:exported_default_prop:s0 exact string
 ro.miui.device.type u:object_r:exported_system_prop:s0 exact string
 ro.miui.region u:object_r:exported_system_prop:s0 exact string
 ro.miui.build.region u:object_r:exported_system_prop:s0 exact string
+ro.miui.ui.version.name u:object_r:exported_system_prop:s0 exact string
+ro.miui.ui.version.code u:object_r:exported_system_prop:s0 exact int
+ro.miui.has_gmscore u:object_r:exported_system_prop:s0 exact bool
+ro.miui.notch u:object_r:exported_system_prop:s0 exact bool
+ro.mi.os.soc.vendor u:object_r:exported_system_prop:s0 exact string
+ro.mi.os.version.name u:object_r:exported_system_prop:s0 exact string
+ro.mi.os.version.code u:object_r:exported_system_prop:s0 exact int
+ro.mi.os.version.publish u:object_r:exported_system_prop:s0 exact bool
+ro.mi.os.version.beta u:object_r:exported_system_prop:s0 exact bool
+ro.mi.xms.version.incremental u:object_r:exported_system_prop:s0 exact string
+ro.display.bt2020.supported u:object_r:exported_system_prop:s0 exact bool
+ro.display.screen_type u:object_r:exported_system_prop:s0 exact int
 ro.mi.os.logs.romtype u:object_r:exported_system_prop:s0 exact string
 camera.preview.debug.debugInfo_view u:object_r:exported_system_prop:s0 exact string
 persist.sensor.sardisable u:object_r:exported_system_prop:s0 exact string
@@ -27,6 +39,12 @@ ro.mi.os.version.incremental u:object_r:exported_system_prop:s0 exact string
 ro.miui.cust_variant u:object_r:exported_system_prop:s0 exact string
 ro.miui.customized.region u:object_r:exported_system_prop:s0 exact string
 ro.product.marketname u:object_r:build_prop:s0 exact string
+ro.product.odm.marketname u:object_r:build_odm_prop:s0 exact string
+ro.product.odm.cert u:object_r:build_odm_prop:s0 exact string
+ro.product.system_dlkm.marketname u:object_r:build_prop:s0 exact string
+ro.product.system_dlkm.cert u:object_r:build_prop:s0 exact string
+ro.product.vendor_dlkm.marketname u:object_r:build_vendor_prop:s0 exact string
+ro.product.vendor_dlkm.cert u:object_r:build_vendor_prop:s0 exact string
 
 # TensorFlow Lite in the touch film model probes these legacy properties.
 debug.tflite.trace u:object_r:debug_prop:s0 exact bool
@@ -42,3 +60,9 @@ persist.serial.enable u:object_r:debug_prop:s0 exact bool
 rw.vendor.gfx.dcap.process u:object_r:graphics_config_prop:s0 exact string
 rw.vendor.gfx.pagefault u:object_r:graphics_config_prop:s0 exact string
 ro.vendor.oplus.regionmark u:object_r:build_vendor_prop:s0 exact string
+
+# Athens display enhancement pacing, written by system_server and read by SurfaceFlinger.
+sys.athens.memc_pacing u:object_r:athens_memc_pacing_prop:s0 exact bool
+sys.athens.scene_fps_session u:object_r:athens_scene_fps_session_prop:s0 exact string
+
+ro.config.infinity.athens_freeform u:object_r:athens_freeform_config_prop:s0 exact bool

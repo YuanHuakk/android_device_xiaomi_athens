@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: Apache-2.0
+
+android_app {
+    name: "AthensTsmConsent",
+    srcs: ["src/**/*.java"],
+    sdk_version: "current",
+    min_sdk_version: "37",
+    system_ext_specific: true,
+}

@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+
+service hal_visdisplaysrv_default /odm/bin/hw/vendor.novatek.hardware.visdisplaysrv-service
+    class hal
+    user root
+    group root

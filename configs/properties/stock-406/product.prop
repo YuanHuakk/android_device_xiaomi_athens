@@ -1,0 +1,26 @@
+# Device product image and public HyperOS metadata used by the stock apps.
+ro.product.product.device=miproduct
+ro.product.product.manufacturer=QUALCOMM
+ro.product.product.model=miproduct
+ro.product.product.name=miproduct_athens
+ro.product.build.fingerprint=Redmi/athens/miproduct:17/CP2A.260605.016/OS4.0.6.0.XPICNXM:user/release-keys
+ro.build.description=athens-user 17 CP2A.260605.016 OS4.0.6.0.XPICNXM release-keys
+ro.build.display.id=CP2A.260605.016
+ro.build.flavor=miproduct_athens-user
+ro.build.host=pangu-build-component-system-1354358-b9qrc-wlflz-kqm50
+ro.build.user=builder
+ro.product.marketname=REDMI K100 Pro
+ro.product.mod_device=athens
+ro.mi.os.version.name=OS4.0
+ro.mi.os.version.code=4
+ro.mi.os.version.incremental=OS4.0.6.0.XPICNXM
+ro.mi.os.version.publish=true
+ro.mi.os.version.beta=false
+ro.mi.xms.version.incremental=D01
+ro.miui.ui.version.name=V816
+ro.miui.ui.version.code=816
+ro.miui.build.region=cn
+ro.miui.region=CN
+ro.miui.notch=1
+ro.display.bt2020.supported=true
+ro.display.screen_type=1

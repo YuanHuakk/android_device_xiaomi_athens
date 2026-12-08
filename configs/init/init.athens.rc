@@ -4,4 +4,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-# Reserved for device-specific init actions.
+on post-fs-data
+    # init.qcom.rc creates the camera parent first.
+    mkdir /data/vendor/camera/watermarks 0750 system system
+    restorecon_recursive /data/vendor/camera/watermarks

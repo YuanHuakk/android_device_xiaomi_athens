@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="appchooser_description">选择刷卡应用</string>
+    <string name="tap_again_description">请再次靠近读卡器</string>
+    <string name="could_not_use_app">无法使用“%1$s”刷卡。</string>
+    <string name="transaction_failure">无法使用“%1$s”完成本次刷卡。</string>
+</resources>

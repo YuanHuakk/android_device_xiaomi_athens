@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: Apache-2.0
+# The seinfo value is assigned to the named packages by mac_permissions.xml.
+user=nfc seinfo=athens_stock_nfc name=com.android.nfc domain=nfc type=nfc_data_file
+user=nfc seinfo=athens_stock_nfc name=com.android.nfc:com.android.nfc.chooser domain=nfc type=nfc_data_file
+user=nfc seinfo=athens_stock_nfc name=com.miui.tsmclient domain=nfc type=nfc_data_file
+user=nfc seinfo=athens_stock_nfc name=com.miui.tsmclient:daemon domain=nfc type=nfc_data_file
+user=secure_element seinfo=athens_stock_nfc name=com.android.se domain=secure_element levelFrom=all

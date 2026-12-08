@@ -1,0 +1,11 @@
+# Shared system extensions and original Bluetooth SDP Device ID.
+ro.product.system_ext.brand=Xiaomi
+ro.product.system_ext.device=missi
+ro.product.system_ext.manufacturer=QUALCOMM
+ro.product.system_ext.model=missi
+ro.product.system_ext.name=missi
+ro.system_ext.build.fingerprint=Xiaomi/missi/missi:17/CP2A.260605.016/17OS4.0.261026.214419762.QCPECN.S:user/release-keys
+ro.system_ext.build.version.incremental=17OS4.0.261026.214419762.QCPECN.S
+ro.mi.os.soc.vendor=qcom
+bluetooth.device_id.vendor_id=0x038F
+bluetooth.device_id.product_id=0x1200

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="app_name">小米服务权限声明</string>
+    <string name="declaration_title">小米智能卡</string>
+    <string name="account_title">小米账号</string>
+    <string name="camera_title">小米相机</string>
+    <string name="camera_privacy_policy_url">https://privacy.mi.com/xiaomi_camera/zh_CN/</string>
+    <string name="camera_user_agreement_url">https://terms.miui.com/doc/Aicamera.html?lang=zh_CN</string>
+    <string name="location">位置信息</string>
+    <string name="sms">短信</string>
+    <string name="phone_number">手机号码</string>
+    <string name="phone_state">手机信息</string>
+    <string name="phone_calls">拨打电话</string>
+    <string name="storage">存储空间</string>
+    <string name="bluetooth">蓝牙</string>
+    <string name="optional_camera">相机（可选）</string>
+    <string name="camera">相机</string>
+    <string name="photos_and_videos">照片和视频</string>
+    <string name="music_and_audio">音乐和音频</string>
+    <string name="microphone">麦克风</string>
+    <string name="permission_description">%1$s\n%2$s</string>
+    <string name="permissions_notice">同意后，应用会记录您对用户协议和隐私政策的选择。应用权限由 Android 单独管理。</string>
+    <string name="privacy_policy">查看隐私政策</string>
+    <string name="user_agreement">查看用户协议</string>
+    <string name="agree">同意</string>
+    <string name="decline">拒绝</string>
+    <string name="browser_unavailable">需要浏览器才能打开此文档。</string>
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="app_name">Xiaomi Service Consent</string>
+    <string name="declaration_title">Xiaomi Smart Cards</string>
+    <string name="account_title">Xiaomi Account</string>
+    <string name="camera_title">Xiaomi Camera</string>
+    <string name="camera_privacy_policy_url">https://privacy.mi.com/xiaomi_camera/en_US/</string>
+    <string name="camera_user_agreement_url">https://terms.miui.com/doc/Aicamera.html?lang=en_US</string>
+    <string name="location">Location</string>
+    <string name="sms">SMS</string>
+    <string name="phone_number">Phone number</string>
+    <string name="phone_state">Phone information</string>
+    <string name="phone_calls">Phone calls</string>
+    <string name="storage">Storage</string>
+    <string name="bluetooth">Bluetooth</string>
+    <string name="optional_camera">Camera (optional)</string>
+    <string name="camera">Camera</string>
+    <string name="photos_and_videos">Photos and videos</string>
+    <string name="music_and_audio">Music and audio</string>
+    <string name="microphone">Microphone</string>
+    <string name="permission_description">%1$s — %2$s</string>
+    <string name="permissions_notice">Your consent applies to the service terms and privacy policy. Android manages app permissions separately.</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="user_agreement">User agreement</string>
+    <string name="agree">Agree</string>
+    <string name="decline">Decline</string>
+    <string name="browser_unavailable">A browser is needed to open this document.</string>
+</resources>

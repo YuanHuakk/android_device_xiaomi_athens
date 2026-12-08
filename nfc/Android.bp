@@ -1,0 +1,65 @@
+android_app_import {
+    name: "RtMiCloudSDK",
+    apk: "RtMiCloudSDK.apk",
+    system_ext_specific: true,
+    presigned: true,
+    preprocessed: true,
+    enforce_uses_libs: false,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    // Give OTA upgrades a separate package-parser cache key.
+    name: "AthensMITSMClient",
+    enabled: select(soong_config_variable("athens_stock_nfc", "enabled"), {
+        true: false,
+        default: true,
+    }),
+    apk: "MITSMClient.apk",
+    filename: "MITSMClient.apk",
+    system_ext_specific: true,
+    presigned: true,
+    preprocessed: true,
+    enforce_uses_libs: false,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "MIUIXiaomiAccount",
+    apk: "MIUIXiaomiAccount.apk",
+    product_specific: true,
+    presigned: true,
+    preprocessed: true,
+    enforce_uses_libs: false,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "XMSFKeeperCN",
+    apk: "XMSFKeeperCN.apk",
+    product_specific: true,
+    presigned: true,
+    preprocessed: true,
+    enforce_uses_libs: false,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "MIpay",
+    apk: "MIPay.apk",
+    product_specific: true,
+    presigned: true,
+    preprocessed: true,
+    enforce_uses_libs: false,
+    dex_preopt: {
+        enabled: false,
+    },
+}
