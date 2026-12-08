@@ -17,7 +17,6 @@ $(LOCAL_BUILT_MODULE): PRIVATE_VERSION := $(INFINITYVERSION)
 $(LOCAL_BUILT_MODULE): PRIVATE_TYPE := $(INFINITY_BUILD_TYPE)
 $(LOCAL_BUILT_MODULE): PRIVATE_MAINTAINER := $(INFINITY_MAINTAINER)
 $(LOCAL_BUILT_MODULE): PRIVATE_THERMAL := $(filter true,$(ATHENS_SCONFIG_SINGLE_WRITER_TEST_BUILD))
-$(LOCAL_BUILT_MODULE): PRIVATE_FREEFORM := $(filter true,$(ATHENS_FREEFORM_BUILD))
 $(LOCAL_BUILT_MODULE):
 	@mkdir -p $(dir $@)
 	$(hide) printf '%s\n' \
@@ -26,6 +25,5 @@ $(LOCAL_BUILT_MODULE):
 	    'ro.infinity.version=$(PRIVATE_VERSION)' \
 	    'ro.infinity.buildtype=$(PRIVATE_TYPE)' \
 	    'ro.infinity.maintainer=$(subst ','"'"',$(PRIVATE_MAINTAINER))' \
-	    $(if $(PRIVATE_THERMAL),'ro.config.infinity.athens_thermal_scene=true') \
-	    $(if $(PRIVATE_FREEFORM),'ro.config.infinity.athens_freeform=true') > $@
+	    $(if $(PRIVATE_THERMAL),'ro.config.infinity.athens_thermal_scene=true') > $@
 endif

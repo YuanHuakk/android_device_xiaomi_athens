@@ -1,3 +1,0 @@
-system_internal_prop(athens_freeform_config_prop)
-get_prop(system_server, athens_freeform_config_prop)
-get_prop(platform_app, athens_freeform_config_prop)
