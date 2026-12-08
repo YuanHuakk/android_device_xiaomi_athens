@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: Apache-2.0
+runtime_resource_overlay {
+    name: "AthensNfcUiOverlay",
+    certificate: "platform",
+    system_ext_specific: true,
+    // The stock APK does not declare its chooser UI resources as overlayable.
+    // Use the platform-signed, preinstalled legacy RRO compatibility path.
+    sdk_version: "28",
+}

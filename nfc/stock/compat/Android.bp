@@ -1,0 +1,57 @@
+// SPDX-License-Identifier: Apache-2.0
+
+dex_import {
+    name: "athens-stock-nfc-miui-framework",
+    owner: "xiaomi",
+    enabled: select(soong_config_variable("athens_stock_nfc", "enabled"), {
+        true: true,
+        default: false,
+    }),
+    system_ext_specific: true,
+    jars: [":AthensStockMiuiFrameworkDex"],
+    required: ["athens-stock-nfc-java-libraries.xml"],
+}
+
+java_library {
+    name: "athens-stock-nfc-callback-abi",
+    enabled: select(soong_config_variable("athens_stock_nfc", "enabled"), {
+        true: true,
+        default: false,
+    }),
+    system_ext_specific: true,
+    installable: true,
+    srcs: select(soong_config_variable("athens_hfcl", "enabled"), {
+        true: ["//vendor/xiaomi/hyperos_compat:athens-hfcl-device-stock-nfc-callback-aidl"],
+        default: [],
+    }),
+    required: ["athens-stock-nfc-java-libraries.xml"],
+}
+
+java_library {
+    name: "athens-stock-nfc-raw-cleanup",
+    enabled: select(soong_config_variable("athens_stock_nfc", "enabled"), {
+        true: true,
+        default: false,
+    }),
+    system_ext_specific: true,
+    installable: true,
+    srcs: select(soong_config_variable("athens_hfcl", "enabled"), {
+        true: [
+            "//vendor/xiaomi/hyperos_compat:athens-hfcl-device-stock-nfc-sources",
+        ],
+        default: [],
+    }),
+    required: ["athens-stock-nfc-java-libraries.xml"],
+}
+
+prebuilt_etc {
+    name: "athens-stock-nfc-java-libraries.xml",
+    enabled: select(soong_config_variable("athens_stock_nfc", "enabled"), {
+        true: true,
+        default: false,
+    }),
+    system_ext_specific: true,
+    src: "athens-stock-nfc-java-libraries.xml",
+    filename_from_src: true,
+    sub_dir: "permissions",
+}

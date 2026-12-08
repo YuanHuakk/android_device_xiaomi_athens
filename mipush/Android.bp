@@ -1,0 +1,140 @@
+// SPDX-License-Identifier: Apache-2.0
+
+// Keep the signed base, configuration splits and startup provider feature splits together.
+android_app_import {
+    name: "XiaomiServiceFrameworkCN",
+    apk: "//vendor/xiaomi/athens:athens_xmsf_base_apk",
+    filename: "split-XiaomiServiceFrameworkCN-master.apk",
+    required: [
+        "XiaomiServiceFrameworkCNAbi",
+        "XiaomiServiceFrameworkCNDensity",
+        "XiaomiServiceFrameworkCNAuth",
+        "XiaomiServiceFrameworkCNAuthDensity",
+        "XiaomiServiceFrameworkCNOAuth",
+        "XiaomiServiceFrameworkCNOAuthDensity",
+        "XiaomiServiceFrameworkCNPrefetch",
+        "XiaomiServiceFrameworkCNPrefetchDensity",
+    ],
+    relative_install_path: "split-XiaomiServiceFrameworkCN",
+    install_path_skip_module_dir: true,
+    product_specific: true,
+    presigned: true,
+    preprocessed: true,
+    // HyperOS shared libraries in the manifest are optional.
+    enforce_uses_libs: false,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "XiaomiServiceFrameworkCNAbi",
+    apk: "//vendor/xiaomi/athens:athens_xmsf_abi_apk",
+    filename: "split-XiaomiServiceFrameworkCN-arm64_v8a.apk",
+    relative_install_path: "split-XiaomiServiceFrameworkCN",
+    install_path_skip_module_dir: true,
+    product_specific: true,
+    presigned: true,
+    preprocessed: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "XiaomiServiceFrameworkCNDensity",
+    apk: "//vendor/xiaomi/athens:athens_xmsf_density_apk",
+    filename: "split-XiaomiServiceFrameworkCN-xxhdpi.apk",
+    relative_install_path: "split-XiaomiServiceFrameworkCN",
+    install_path_skip_module_dir: true,
+    product_specific: true,
+    presigned: true,
+    preprocessed: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "XiaomiServiceFrameworkCNAuth",
+    apk: "//vendor/xiaomi/athens:athens_xmsf_auth_apk",
+    filename: "auth-master.apk",
+    relative_install_path: "split-XiaomiServiceFrameworkCN",
+    install_path_skip_module_dir: true,
+    product_specific: true,
+    presigned: true,
+    preprocessed: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "XiaomiServiceFrameworkCNAuthDensity",
+    apk: "//vendor/xiaomi/athens:athens_xmsf_auth_density_apk",
+    filename: "auth-xxhdpi.apk",
+    relative_install_path: "split-XiaomiServiceFrameworkCN",
+    install_path_skip_module_dir: true,
+    product_specific: true,
+    presigned: true,
+    preprocessed: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "XiaomiServiceFrameworkCNOAuth",
+    apk: "//vendor/xiaomi/athens:athens_xmsf_oauth_apk",
+    filename: "oauth-master.apk",
+    relative_install_path: "split-XiaomiServiceFrameworkCN",
+    install_path_skip_module_dir: true,
+    product_specific: true,
+    presigned: true,
+    preprocessed: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "XiaomiServiceFrameworkCNOAuthDensity",
+    apk: "//vendor/xiaomi/athens:athens_xmsf_oauth_density_apk",
+    filename: "oauth-xxhdpi.apk",
+    relative_install_path: "split-XiaomiServiceFrameworkCN",
+    install_path_skip_module_dir: true,
+    product_specific: true,
+    presigned: true,
+    preprocessed: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "XiaomiServiceFrameworkCNPrefetch",
+    apk: "//vendor/xiaomi/athens:athens_xmsf_prefetch_apk",
+    filename: "prefetch-master.apk",
+    relative_install_path: "split-XiaomiServiceFrameworkCN",
+    install_path_skip_module_dir: true,
+    product_specific: true,
+    presigned: true,
+    preprocessed: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "XiaomiServiceFrameworkCNPrefetchDensity",
+    apk: "//vendor/xiaomi/athens:athens_xmsf_prefetch_density_apk",
+    filename: "prefetch-xxhdpi.apk",
+    relative_install_path: "split-XiaomiServiceFrameworkCN",
+    install_path_skip_module_dir: true,
+    product_specific: true,
+    presigned: true,
+    preprocessed: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}

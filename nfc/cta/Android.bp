@@ -1,0 +1,19 @@
+// SPDX-License-Identifier: Apache-2.0
+
+android_app {
+    name: "AthensTsmConsent",
+    srcs: select(soong_config_variable("athens_hfcl", "enabled"), {
+        true: [
+            "//vendor/xiaomi/hyperos_compat:athens-hfcl-device-tsm-consent-sources",
+            "//vendor/xiaomi/hyperos_compat:athens-hfcl-device-consent-activity",
+        ],
+        default: [],
+    }),
+    enabled: select(soong_config_variable("athens_hfcl", "enabled"), {
+        true: true,
+        default: false,
+    }),
+    sdk_version: "current",
+    min_sdk_version: "37",
+    system_ext_specific: true,
+}

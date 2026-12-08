@@ -40,11 +40,17 @@ ro.vendor.board.family u:object_r:vendor_board_family_prop:s0 exact string
 init.svc.vendor.vppservice u:object_r:vendor_vpp_status_prop:s0 exact string
 
 vendor.audio_hal.period_size u:object_r:vendor_audio_prop:s0 exact uint
+persist.vendor.audio.misound.disable u:object_r:vendor_athens_misound_disabled_prop:s0 exact bool
+persist.vendor.audio.effectimplenter u:object_r:vendor_athens_audio_effect_implementer_prop:s0 exact enum dolby xiaomi
+vendor.audio.fpsop.game_effect u:object_r:vendor_athens_game_effect_status_prop:s0 exact string
 persist.vendor.dolby.loglevel u:object_r:vendor_audio_prop:s0 exact string
 ro.vendor.dolby.dap_bypassed_on_tiny_volume u:object_r:vendor_audio_prop:s0 exact string
 ro.odm.mm.vibrator.cirrus u:object_r:vendor_audio_prop:s0 exact string
 
 ro.hardware.displayfeature u:object_r:vendor_displayfeature_prop:s0 exact string
+ro.vendor.display.athens_color_management u:object_r:vendor_athens_color_management_prop:s0 exact bool
+ro.vendor.display.bt2020.supported u:object_r:vendor_athens_color_management_prop:s0 exact bool
+ro.vendor.display.qingshan_eyecare.enable u:object_r:vendor_athens_color_management_prop:s0 exact bool
 ro.vendor.localhbm.enable u:object_r:vendor_displayfeature_prop:s0 exact bool
 
 persist.vendor.env.spec u:object_r:vendor_radio_prop:s0 exact string

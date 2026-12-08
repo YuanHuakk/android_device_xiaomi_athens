@@ -43,6 +43,14 @@ allow hal_hypsys_vendor platform_app_36:fd use;
 allow hal_hypsys_vendor appdomain_tmpfs:file read;
 allow hal_hypsys_vendor vendor_camera_data_file:dir { add_name search write };
 allow hal_hypsys_vendor vendor_camera_data_file:file { create getattr open setattr write };
+
+# MiSys copies, reads back and refreshes the resources inside the init-owned root.
+allow hal_hypsys_vendor vendor_camera_watermark_file:dir {
+    add_name create getattr open read remove_name rmdir search setattr write
+};
+allow hal_hypsys_vendor vendor_camera_watermark_file:file {
+    create getattr open read setattr unlink write
+};
 allow hal_hypsys_vendor vendor_oops_block_device:blk_file getattr;
 allow hal_hypsys_vendor minidump_data_file:file getattr;
 get_prop(hal_hypsys_vendor, debug_prop)

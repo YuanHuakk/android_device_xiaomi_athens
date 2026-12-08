@@ -7,3 +7,7 @@ allow hal_camera_default vendor_sysfs_ufs_write_booster:file { open read };
 allow hal_camera_default vendor_proc_mv:file r_file_perms;
 allow hal_camera_default vendor_sysfs_kgsl:lnk_file read;
 allow hal_camera_default vendor_sysfs_kgsl:file r_file_perms;
+
+# Read the synchronized watermark layout and resources when rendering.
+allow hal_camera_default vendor_camera_watermark_file:dir { getattr search };
+allow hal_camera_default vendor_camera_watermark_file:file { getattr map open read };

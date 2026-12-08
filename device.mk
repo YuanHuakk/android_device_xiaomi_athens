@@ -17,6 +17,9 @@ PRODUCT_COPY_FILES += \
 TARGET_USES_STOCK_FINGERPRINT := false
 # Keep the installed pvmfw until AVF support is validated.
 TARGET_DISABLE_AVF := true
+# Athens uses the primary light sensor and the Goodix/406 board inputs.
+TARGET_DISABLE_SM8850_ALSD := true
+$(call soong_config_set_bool,sm8850_board,athens_inputs,true)
 $(call inherit-product, device/xiaomi/sm8850-common/common.mk)
 
 PRODUCT_AVF_ENABLED := false

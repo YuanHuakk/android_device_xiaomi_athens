@@ -1,0 +1,25 @@
+// SPDX-License-Identifier: Apache-2.0
+
+java_library {
+    name: "athens-xiaomi-account-compat",
+    enabled: select(soong_config_variable("athens_hfcl", "enabled"), {
+        true: true,
+        default: false,
+    }),
+    product_specific: true,
+    installable: true,
+    sdk_version: "system_current",
+    srcs: select(soong_config_variable("athens_hfcl", "enabled"), {
+        true: ["//vendor/xiaomi/hyperos_compat:athens-hfcl-device-xiaomi-account-sources"],
+        default: [],
+    }),
+    required: ["athens-xiaomi-account-compat.xml"],
+}
+
+prebuilt_etc {
+    name: "athens-xiaomi-account-compat.xml",
+    product_specific: true,
+    src: "athens-xiaomi-account-compat.xml",
+    filename_from_src: true,
+    sub_dir: "permissions",
+}

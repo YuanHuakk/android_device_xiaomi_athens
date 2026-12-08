@@ -91,6 +91,15 @@ def fixup_aosp_audio_volumes(ctx, file, file_path, *args, **kwargs):
 
 
 blob_fixups: blob_fixups_user_type = {
+    # This is the CN Athens camera. AOSP lacks the MIUI region properties used by
+    # the HAL's global fallback, while the camera app defaults to the CN schema.
+    # Keep both beauty table variants on their matching stock CN configuration.
+    "odm/lib64/hw/camera.qcom.core.so": blob_fixup()
+    .replace_needed("libtinyxml2.so", "libtinyxml2-v36.so")
+    .binary_regex_replace(
+        rb"odm/etc/camera/beauty_config_gl(_8g)?\.json",
+        rb"odm/etc/camera/beauty_config_cn\1.json",
+    ),
     # Remove private output types unsupported by the AOSP audio HAL.
     "odm/etc/audio/audio_module_config_primary.xml": blob_fixup()
     .regex_replace(r'(?s)<mixPort\s+name="virtual_deep_buffer"[^>]*>.*?</mixPort>', "")
@@ -186,7 +195,6 @@ blob_fixups: blob_fixups_user_type = {
         "odm/lib64/camera/components/com.qti.node.fd.so",
         "odm/lib64/com.xiaomi.stub.chi.so",
         "odm/lib64/com.xiaomi.stubv1.camx.so",
-        "odm/lib64/hw/camera.qcom.core.so",
         "odm/lib64/libcamxdumpinforecorder.so",
         "odm/lib64/libcom.xiaomi.dsac.so",
         "odm/lib64/libmicamera_aidl_provider.so",

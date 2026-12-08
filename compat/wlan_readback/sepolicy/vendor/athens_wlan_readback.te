@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: Apache-2.0
+
+type vendor_athens_wlan_readback_service, protected_service, hal_service_type, service_manager_type, athens_restricted_hal_service;
+
+# Keep registration and lookup separate. No Binder or driver access is added here.
+allow hal_wifi_supplicant_default vendor_athens_wlan_readback_service:service_manager add;
+allow system_server vendor_athens_wlan_readback_service:service_manager find;
+
+neverallow { domain -hal_wifi_supplicant_default } vendor_athens_wlan_readback_service:service_manager add;
+neverallow { domain -system_server } vendor_athens_wlan_readback_service:service_manager find;

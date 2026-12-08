@@ -12,6 +12,7 @@ KERNEL_PATH := $(DEVICE_PATH)-kernel
 KERNEL_RELEASE := 6.12.69-android16-6-g0a1dc0413ec7-ab16271006-4k
 
 # Common configuration
+SM8850_VBMETA_FLAGS := 1
 include device/xiaomi/sm8850-common/BoardConfigCommon.mk
 
 # Keep the installed pvmfw while AVF is disabled.

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.xiaomi.bluetooth" android:versionCode="1" android:versionName="1.0">
+    <permission android:name="com.xiaomi.bluetooth.permission.CONTROL_EARBUDS"
+        android:protectionLevel="signature" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN"
+        android:usesPermissionFlags="neverForLocation" />
+    <uses-permission android:name="android.permission.BLUETOOTH_PRIVILEGED" />
+    <uses-permission android:name="android.permission.LOCAL_MAC_ADDRESS" />
+    <application android:label="Bluetooth" android:allowBackup="false"
+        android:extractNativeLibs="true" android:usesCleartextTraffic="false">
+        <service android:name=".earbuds.EarbudsService" android:exported="true"
+            android:permission="com.xiaomi.bluetooth.permission.CONTROL_EARBUDS" />
+    </application>
+</manifest>

@@ -42,3 +42,7 @@ persist.serial.enable u:object_r:debug_prop:s0 exact bool
 rw.vendor.gfx.dcap.process u:object_r:graphics_config_prop:s0 exact string
 rw.vendor.gfx.pagefault u:object_r:graphics_config_prop:s0 exact string
 ro.vendor.oplus.regionmark u:object_r:build_vendor_prop:s0 exact string
+
+# Retail identification strings supplied by Athens ODM.
+ro.product.odm.marketname u:object_r:build_odm_prop:s0 exact string
+ro.product.odm.cert u:object_r:build_odm_prop:s0 exact string

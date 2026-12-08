@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <color name="switch_bg_color">#FF1B1D23</color>
+    <color name="swiping_card_notice_text_color">#FFD4D8E2</color>
+
+    <style name="TSMClient.Theme.DoubleClickActivity"
+        parent="@*com.miui.tsmclient:style/TSMClient.Theme.DayNight.NoHomeAsUp.Translucent">
+        <item name="android:windowBackground">@*com.miui.tsmclient:color/switch_bg_color</item>
+        <item name="android:colorBackground">@*com.miui.tsmclient:color/switch_bg_color</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowTranslucentStatus">false</item>
+        <item name="android:windowTranslucentNavigation">false</item>
+        <item name="android:enforceStatusBarContrast">false</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="*com.miui.tsmclient:actionBarTitleColor">@*com.miui.tsmclient:color/no_any_card_view_title</item>
+        <item name="*com.miui.tsmclient:immersionMenuEnabled">false</item>
+        <item name="*com.miui.tsmclient:windowActionBarOverlay">false</item>
+    </style>
+</resources>

@@ -1,0 +1,16 @@
+// SPDX-License-Identifier: Apache-2.0
+runtime_resource_overlay {
+    name: "AthensTsmTapUiOverlay",
+    certificate: "platform",
+    system_ext_specific: true,
+    sdk_version: "current",
+    min_sdk_version: "28",
+    aaptflags: [
+        // Keep references to the original TSM theme in its own resource package.
+        "--package-id",
+        "0x7e",
+        "--allow-reserved-package-id",
+        "-I",
+        "device/xiaomi/athens/nfc/stock/inputs/MITSMClient.apk",
+    ],
+}

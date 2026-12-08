@@ -1,0 +1,11 @@
+// SPDX-License-Identifier: Apache-2.0
+
+vintf_fragment {
+    name: "athens_wlan_readback_manifest",
+    enabled: select(soong_config_variable("athens_wlan_readback", "enabled"), {
+        true: true,
+        default: false,
+    }),
+    soc_specific: true,
+    src: "manifest_athens_wlan_readback.xml",
+}

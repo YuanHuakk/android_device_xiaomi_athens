@@ -1,3 +1,7 @@
 hal_client_domain(mediacodec, vendor_hal_unsignedhexlp)
 get_prop(mediacodec, vendor_mpctl_prop)
 get_prop(mediacodec, zygote_config_prop)
+
+# The stock DDP/AC4 Codec2 decoders use libdeccfg/libdmshal to read DAP state
+# and receive updates from DMS while decoding Atmos content.
+hal_client_domain(mediacodec, hal_aidl_dms)
