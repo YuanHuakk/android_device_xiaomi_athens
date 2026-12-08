@@ -77,6 +77,8 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_COPY_FILES += \
     vendor/pixel/gms/common/proprietary/product/etc/permissions/com.google.android.dialer.support.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/com.google.android.dialer.support.xml
+else
+$(call soong_config_set_bool,athens,omit_pixel_tips,true)
 endif
 
 # Match the Chinese-market device's default language while keeping all supported locales.

@@ -6,6 +6,10 @@ soong_namespace {
 
 android_app_import {
     name: "TipsPrebuilt",
+    enabled: select(soong_config_variable("athens", "omit_pixel_tips"), {
+        true: false,
+        default: true,
+    }),
     apk: "tips/TipsPrebuilt.apk",
     product_specific: true,
     privileged: true,
