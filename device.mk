@@ -61,8 +61,10 @@ $(call inherit-product, vendor/xiaomi/athens/athens-vendor.mk)
 # libhardware loads the stock Goodix module through a .default.so alias.
 PRODUCT_PACKAGES += fingerprint.goodix_us2.default_symlink
 
-# Turbo uses the Tips provider to update thermal warning settings.
+# Infinity selects the Tips provider with GApps. Other products always ship it for Turbo.
+ifneq ($(TARGET_PRODUCT),infinity_athens)
 PRODUCT_PACKAGES += TipsPrebuilt
+endif
 
 # Camera
 PRODUCT_PACKAGES += \

@@ -7,12 +7,11 @@
 TARGET_SCREEN_WIDTH := 1156
 TARGET_SCREEN_HEIGHT := 2510
 TARGET_HAS_UDFPS := true
-WITH_GAPPS := true
+WITH_GAPPS ?= true
 ATHENS_APTX_ADAPTIVE_TEST_BUILD ?= true
 INFINITY_BUILD_TYPE := UNOFFICIAL
 INFINITY_MAINTAINER := YuanHuakk
 INFINITY_PRIVATE_PRODUCT_CONFIG := true
-PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 PRODUCT_CHARACTERISTICS := nosdcard
 
 # Keep the global device identity aligned with the 406 product configuration.
@@ -35,6 +34,7 @@ PRODUCT_SYSTEM_MODEL := missi
 PRODUCT_SYSTEM_NAME := missi
 
 ifeq ($(WITH_GAPPS),true)
+PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 PRODUCT_PRODUCT_PROPERTIES += \
     ro.com.google.clientidbase.ms=android-xiaomi \
     ro.miui.has_gmscore=1
@@ -64,17 +64,20 @@ PRODUCT_COPY_FILES += \
     device/xiaomi/athens/sepolicy/sconfig/athens-sconfig-owner.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/athens-sconfig-owner.rc
 endif
 
-# Use Google's phone, messaging, and gallery apps for this Infinity X product.
+PRODUCT_PACKAGES += MIUICalculator
+
+ifeq ($(WITH_GAPPS),true)
 PRODUCT_PACKAGES += \
     AthensGoogleAppDefaults \
     GoogleDialer \
-    MIUICalculator \
     Photos \
     PrebuiltBugle \
+    TipsPrebuilt \
     com.google.android.dialer.support
 
 PRODUCT_COPY_FILES += \
     vendor/pixel/gms/common/proprietary/product/etc/permissions/com.google.android.dialer.support.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/com.google.android.dialer.support.xml
+endif
 
 # Match the Chinese-market device's default language while keeping all supported locales.
 PRODUCT_LOCALES := zh_CN $(filter-out zh_CN,$(PRODUCT_LOCALES))
