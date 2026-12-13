@@ -1916,6 +1916,9 @@ odm/firmware/sipa.bin
 # HyperOS 406 Calculator
 product/data-app/MIUICalculator/MIUICalculator.apk;EXTRACT_ONLY;FILEGROUP=athens_miui_calculator_apk|30f71f7f58747a313c89b9587b8543399e01a85e
 
+# HyperOS 406 network location and geocoding
+product/priv-app/MetokNLP/MetokNLP.apk;EXTRACT_ONLY;FILEGROUP=athens_metoknlp_apk|de5ed0cc52a32114c3f42fcf7b39463e87f4d5cc
+
 # Mi Push
 product/app/split-XiaomiServiceFrameworkCN/auth-master.apk;EXTRACT_ONLY;FILEGROUP=athens_xmsf_auth_apk
 product/app/split-XiaomiServiceFrameworkCN/auth-xxhdpi.apk;EXTRACT_ONLY;FILEGROUP=athens_xmsf_auth_density_apk

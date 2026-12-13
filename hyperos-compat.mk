@@ -18,3 +18,11 @@ ATHENS_MIPUSH_FORWARDING ?= true
 ifeq ($(ATHENS_MIPUSH_FORWARDING),true)
 PRODUCT_PACKAGE_OVERLAYS += device/xiaomi/athens/overlay-mipush
 endif
+
+# Use the stock network location provider on the Chinese Athens product.
+ATHENS_METOKNLP_BUILD ?= true
+ifeq ($(ATHENS_METOKNLP_BUILD),true)
+$(call soong_config_set_bool,athens_hfcl,metoknlp,true)
+PRODUCT_SOONG_NAMESPACES += vendor/xiaomi/hyperos_compat/device/location
+PRODUCT_PACKAGES += MetokNLP
+endif
